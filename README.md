@@ -1,63 +1,76 @@
-# SpektraLab Film Simulation Skill (`spektralab-film`)
+# SpektraLab 胶片模拟 Skill（`spektralab-film`）
 
-> Give your AI Agent (Claude Code, Codex, Cursor, Antigravity, Orca, etc.) authentic **spectral film simulation & darkroom print emulation** on macOS via the free, open-source **[SpektraLab](https://github.com/JamesQiu2005/SpektraLab)** engine — **zero film-code memorization required**.
+**中文** | [English](README.en.md)
 
-[中文说明](#中文说明) | [English](#english)
-
----
-
-## Before / After Showcase (Left: Digital Original · Right: SpektraLab)
-
-All samples below were developed non-destructively through SpektraLab v2.5.0 using this Skill's autonomous look selector.
-
-| Night Neon · `CineStill 800T + Kodak 2383 (135)` | Sunny Travel · `Kodak Gold 200 + Ektacolor Edge (120)` |
-| :---: | :---: |
-| <img src="assets/night_ts_split.jpg" width="420" alt="Night Neon CineStill 800T Split" /> | <img src="assets/day_skyline_split.jpg" width="420" alt="Sunny Harbor Kodak Gold 200 Split" /> |
-
-| Street B&W · `Kodak Tri-X 400 + Ilford RC (135)` | Portrait (AI Test Base) · `Kodak Portra 400 + Portra Endura (120)` |
-| :---: | :---: |
-| <img src="assets/bw_dumbo_split.jpg" width="420" alt="DUMBO Bridge Tri-X 400 Split" /> | <img src="assets/portrait_ai_split.jpg" width="420" alt="AI Portrait Portra 400 Split" /> |
+> 为 AI Agent（Claude Code / Codex / Cursor / Antigravity / Orca 等）赋予 macOS **真实光谱胶片模拟与暗房印放能力**——基于免费开源的 **[SpektraLab](https://github.com/JamesQiu2005/SpektraLab)** 引擎，**零订阅、零滤镜套壳、不用背 121 款胶片型号**。
 
 ---
 
-<a id="english"></a>
-## English
+## 实测左右分屏对比（左：数码原图 · 右：SpektraLab 真实显影）
 
-### Why This Skill?
+以下样片均通过本 Skill 的「看图自动选卷」管线，经 SpektraLab v2.5.0 无损渲染输出：
 
-Instead of flat LUTs or fake grain overlays, **[SpektraLab](https://github.com/JamesQiu2005/SpektraLab)** simulates real photochemical film emulsions, darkroom print papers, format-dependent grain (`135` / `120` / `65mm` / `4x5`), and optical halation.
+| 夜景霓虹 · `CineStill 800T + Kodak 2383 (135)` | 晴天旅拍 · `Kodak Gold 200 + Ektacolor Edge (120)` |
+| :---: | :---: |
+| <img src="assets/night_ts_split.jpg" width="400" alt="夜景霓虹 CineStill 800T 左右对比" /> | <img src="assets/day_skyline_split.jpg" width="400" alt="晴天旅拍 Kodak Gold 200 左右对比" /> |
 
-However, facing **121 film stocks × 9 papers × multiple camera formats** can be overwhelming. This Skill wraps SpektraLab's native CLI & MCP server into an **autonomous AI film colorist**:
+| 阴天日系 · `Fuji Pro 400H + Crystal Archive II (120)` | 晨光风光正片 · `Fuji Velvia 50 正片直扫 (4×5)` |
+| :---: | :---: |
+| <img src="assets/fuji_bridge_split.jpg" width="400" alt="阴天建筑 Fuji Pro 400H 左右对比" /> | <img src="assets/slide_empire_split.jpg" width="400" alt="晨光风光 Velvia 50 左右对比" /> |
 
-- **Zero-Config Autonomous Selection**: Just drop photos and say *"give these a film look"* (or describe a vibe like *"warm nostalgic travel"*, *"Wong Kar-wai neon night"*, *"clean Japanese pastel"*). The Agent inspects the photos first (subject, lighting, dynamic range, texture) and automatically picks the ideal **film + paper/DI + camera format**.
-- **Full 121-Stock Style Mapping**: Complete style-family taxonomy and 12 high-frequency presets covering all 121 films and 9 papers (`references/style-mapping.md`).
-- **Visual Preview QA**: Renders downscaled previews (`render_preview`) for the Agent to inspect skin tones, highlight rolloff, shadows, and halation before full-res export.
-- **Strictly Non-Destructive**: Imports by `reference` into a single persistent workspace catalog (`~/Pictures/SpektraLab/AgentWorkspace.spkcatalog`), never modifies original photos, and always exports to a separate folder.
-- **CLI + MCP Dual Backend**: Works out of the box via the zero-dependency `scripts/spektra.py` wrapper, or alongside SpektraLab's built-in stdio MCP server.
+| 暖灯电影 · `Kodak Vision3 500T + Kodak 2393 (135)` | 银盐黑白 · `Kodak Tri-X 400 + Ilford RC (135)` |
+| :---: | :---: |
+| <img src="assets/cine_macys_split.jpg" width="400" alt="圣诞暖灯 Vision3 500T 左右对比" /> | <img src="assets/bw_dumbo_split.jpg" width="400" alt="经典建筑 Tri-X 400 黑白左右对比" /> |
 
-### Prerequisites (macOS)
+| 自然光人像（AI 虚拟底图）· `Kodak Portra 400 + Portra Endura (120)` |
+| :---: |
+| <img src="assets/portrait_ai_split.jpg" width="400" alt="自然光人像 Portra 400 左右对比" /> |
 
-1. Install free, open-source **[SpektraLab v2.5.0+](https://github.com/JamesQiu2005/SpektraLab/releases)** into `/Applications/SpektraLab.app`.
-2. Open SpektraLab → **Settings › General › Agents** → enable **Allow agents to use SpektraLab**.
-3. Python 3.9+ (uses standard library only — zero pip dependencies).
+---
 
-### Installation
+## 为什么做这个 Skill？
 
-#### Option 1: Install as an Agent Skill (Recommended)
+相比按月/按年收费的手机胶片模拟 App（大多只是套一层偏色 LUT 和假噪点），免费开源的 macOS 软件 **[SpektraLab](https://github.com/JamesQiu2005/SpektraLab)** 直接从光学与化学暗房物理链路出发，真实模拟 **121 款胶片光谱感色曲线、9 款暗房相纸/电影印片、不同画幅（135 / 120 / 65mm / 4×5）的物理颗粒密度与点光源红光晕（Halation）**。
 
-Clone into your agent's skills directory:
+但面对 121 款胶片 × 9 款相纸，普通人很难知道每张图该配哪一套。本 Skill 把 SpektraLab 的官方 CLI 与 MCP 封装成一个**懂审美的 AI 胶片暗房修图师**：
+
+- **零型号指令 · 看图自动选卷**：你不用懂任何相机和胶片编号——只要说一句想要的感觉（如「暖金复古」「日系清新」「王家卫夜景」「高反差黑白」），甚至**什么都不说直接丢照片**，AI 会先看图诊断主体、光线、色温与光比，自动替你配好最稳的「胶片 + 相纸/DI + 画幅」。
+- **121 款胶片 × 9 款相纸全覆盖映射**：内置 12 大高频场景预设与 6 大胶片风格家族完整路由表（见 [`references/style-mapping.md`](references/style-mapping.md)）。
+- **预览核片再导出**：先通过 `render_preview` 出预览图，由 AI 肉眼核查肤色、高光滚落、暗部层次和光晕强度，满意后再全尺寸导出。
+- **严格无损不覆盖原片**：默认以引用模式（`mode: "reference"`）复用单一持久化工作目录（`~/Pictures/SpektraLab/AgentWorkspace.spkcatalog`），绝不修改原片、不污染软件侧边栏，成片单独另存导出。
+- **CLI + MCP 双通道支持**：自带零依赖 Python 脚本 `scripts/spektra.py`（适合批处理），也可搭配 SpektraLab 原生 stdio MCP 服务器交互式直调。
+
+---
+
+## 前置准备（macOS）
+
+1. 下载并安装免费开源的 **[SpektraLab v2.5.0+](https://github.com/JamesQiu2005/SpektraLab/releases)** 到 `/Applications/SpektraLab.app`。
+2. 打开 SpektraLab → **Settings › General › Agents** → 勾选 **Allow agents to use SpektraLab**。
+3. 本机具备 Python 3.9+（仅使用标准库，无需安装任何第三方依赖）。
+
+---
+
+## 快速安装
+
+### 方式一：安装为 Agent Skill（推荐）
+
+克隆到你使用的 AI Agent Skills 目录即可：
 
 ```bash
-# Claude Code / Codex / Open Agent Skills
+# 通用 Agent Skills 目录（Codex / Antigravity / Orca 等）
 git clone https://github.com/xiuxinY/spektralab-film-skill.git ~/.agents/skills/spektralab-film
 
-# Or for Claude Code specifically
+# 或 Claude Code 专属目录
 git clone https://github.com/xiuxinY/spektralab-film-skill.git ~/.claude/skills/spektralab-film
 ```
 
-#### Option 2: Optional Native MCP Config
+安装完成后，直接对你的 AI 说：
+- 「帮我把 `/path/to/photos` 里的照片做一下胶片模拟，你看着选最合适的胶片」
+- 「把这张夜景做成王家卫胶片感，另存到桌面」
 
-If your client also supports MCP servers, add SpektraLab's built-in stdio MCP server:
+### 方式二：同时接入原生 MCP（可选）
+
+如果你的客户端支持 MCP，也可以顺手把 SpektraLab 自带的 stdio MCP 配进去：
 
 ```json
 {
@@ -70,16 +83,18 @@ If your client also supports MCP servers, add SpektraLab's built-in stdio MCP se
 }
 ```
 
-### Quick CLI Usage (`scripts/spektra.py`)
+---
+
+## 命令行快速用法（`scripts/spektra.py`）
 
 ```bash
-# 1. Verify SpektraLab & agent access
+# 1. 检查 SpektraLab 与 Agent 开关状态
 python3 scripts/spektra.py check
 
-# 2. Search across all 121 stocks & 9 papers
+# 2. 按关键词检索全部 121 款胶片与 9 款相纸
 python3 scripts/spektra.py stocks --query portra
 
-# 3. Non-destructive batch develop & export
+# 3. 无损批量引用导入 → 光谱显影 → 全尺寸导出
 python3 scripts/spektra.py develop-batch \
   --input /path/to/photo1.jpg /path/to/photo2.heic \
   --out /path/to/film_exports \
@@ -89,49 +104,25 @@ python3 scripts/spektra.py develop-batch \
   --recipe "JPEG · sRGB"
 ```
 
-### Repository Layout
+---
+
+## 目录结构
 
 ```text
 spektralab-film-skill/
-├── SKILL.md                     # Agent Skill instructions & 6-step autonomous workflow
+├── SKILL.md                     # Agent Skill 核心指令与 6 步自动选卷显影流程
 ├── scripts/
-│   └── spektra.py               # Zero-dependency CLI wrapper (check, stocks, preview, develop-batch)
+│   └── spektra.py               # 零依赖 CLI 封装（check / stocks / preview / develop-batch）
 ├── references/
-│   ├── style-mapping.md         # Top-level style/scene/format router covering all 121 films & 9 papers
-│   └── stocks.md                # Categorized reference IDs for all stocks, papers & export recipes
-├── assets/                      # Split before/after showcase images
-├── README.md
-└── LICENSE                      # MIT
+│   ├── style-mapping.md         # 顶层风格/场景/画幅路由表（覆盖全部 121 款胶片与 9 款相纸）
+│   └── stocks.md                # 全量胶片、相纸与导出配方 ID 速查表
+├── assets/                      # 左右分屏实测对比样图
+├── README.md                    # 中文文档（默认）
+├── README.en.md                 # English documentation
+└── LICENSE                      # MIT 开源协议
 ```
 
----
+## 开源协议与致谢
 
-<a id="中文说明"></a>
-## 中文说明
-
-### 这是什么？
-
-这是一个为 AI Agent（Claude Code / Codex / Cursor / Antigravity / Orca 等）打造的 **SpektraLab 真实光谱胶片模拟 Skill**。
-
-相比普通手机滤镜或套壳 LUT，开源免费的 macOS 软件 **[SpektraLab](https://github.com/JamesQiu2005/SpektraLab)** 能真实模拟 **121 款胶片光谱发色、9 款暗房相纸/电影印片、135/120/4×5 画幅颗粒以及物理红光晕（Halation）**。
-
-本 Skill 解决了普通人面对 121 款胶片不会选的痛点：
-- **零型号指令 · 看图自动选卷**：你不用懂任何相机和胶片型号——只要说一句想要的感觉（如「暖金复古」「日系清新」「王家卫夜景」「高级黑白」），甚至**什么都不说直接扔照片**，AI 会先看图诊断主体、光线与光比，自动替你选好最合适的「胶片 + 相纸/DI + 画幅」。
-- **121 款胶片 × 9 款相纸全覆盖映射**：内置 12 大高频场景预设与全量 121 款胶片风格家族路由表（见 `references/style-mapping.md`）。
-- **预览核片再导出**：先调用 `render_preview` 让 AI 肉眼核对肤色、高光滚落和颗粒，满意后再全尺寸导出。
-- **严格无损不覆盖原片**：默认以引用模式（`mode: "reference"`）复用单一持久化目录 `~/Pictures/SpektraLab/AgentWorkspace.spkcatalog`，不改动原图、不污染侧边栏。
-
-### 3 步快速上手（macOS）
-
-1. **安装 SpektraLab**：前往 [JamesQiu2005/SpektraLab](https://github.com/JamesQiu2005/SpektraLab/releases) 下载安装免费开源的 **v2.5.0+**。
-2. **开启 Agent 开关**：打开 SpektraLab → **Settings › General › Agents** → 勾选 **Allow agents to use SpektraLab**。
-3. **安装本 Skill**：
-   ```bash
-   git clone https://github.com/xiuxinY/spektralab-film-skill.git ~/.agents/skills/spektralab-film
-   ```
-   安装后直接对你的 AI 说：「帮我把 `/path/to/photos` 里的照片做一下胶片模拟」即可！
-
-### License & Credits
-
-- Skill & scripts: [MIT License](LICENSE).
-- Powered by [SpektraLab](https://github.com/JamesQiu2005/SpektraLab) (C++/Metal spectral film simulation engine derived from `spektrafilm`). Film & paper names are trademarks of their respective owners.
+- 本 Skill 与脚本采用 [MIT License](LICENSE) 开源。
+- 底层胶片与暗房光谱引擎由免费开源项目 [SpektraLab](https://github.com/JamesQiu2005/SpektraLab)（基于 `spektrafilm` 派生的 C++/Metal 实现）提供；各胶片与相纸名称为对应厂商商标。
